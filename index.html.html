@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zius Barber</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="zius-192.png">
+<link rel="apple-touch-icon" href="zius-apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zius Barber">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#000000">
+<style>
+:root{--y:#FFD900;--k:#000}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.5 "Segoe UI",Tahoma,Arial,sans-serif;background:#f3f2ec;color:#000;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{flex-wrap:wrap;background:var(--k);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:5px solid var(--y)}
+header img{width:46px;height:46px;border-radius:8px}
+header h1{flex:1;margin:0;font-size:17px;font-weight:600}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px 0;max-width:980px;margin:auto}
+nav button{flex:1;white-space:nowrap;border:0;background:#e4e2d6;padding:10px 14px;border-radius:10px 10px 0 0;font:inherit;cursor:pointer}
+nav button.on{background:var(--y);font-weight:700}
+main{max-width:980px;margin:auto;padding:0 16px 40px}
+section{background:#fff;border-top:5px solid var(--y);padding:16px;border-radius:0 0 12px 12px}
+h3{margin:18px 0 10px;font-size:16px}
+h3:first-child{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.c{background:#f3f2ec;border-radius:10px;padding:14px;border-inline-start:6px solid var(--y)}
+.c small{display:block;color:#555}
+.c b{font-size:21px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+label{display:block;font-size:13px;color:#555;margin-bottom:3px}
+input,select{width:100%;padding:9px;border:1px solid #bbb;border-radius:8px;font:inherit;background:#fff}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--y);outline-offset:1px}
+.ln{display:grid;grid-template-columns:3fr 1fr 1.3fr auto;gap:8px;margin-bottom:8px;align-items:center}
+.ln.h{font-size:12px;color:#555;margin-bottom:2px}
+.btn{background:var(--y);color:#000;border:0;border-radius:8px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.btn.s{background:#eee;font-weight:400;padding:6px 10px}
+.btn.r{background:#fde2e2;color:#a00;font-weight:400;padding:6px 10px}
+header .btn{background:#222;color:#fff;font-weight:400;padding:7px 12px}
+.tot{font-size:19px;font-weight:700;margin:10px 0}
+.w{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px;border-bottom:1px solid #eee;text-align:start;white-space:nowrap}
+th{color:#555;font-weight:600;font-size:13px}
+.bar{height:10px;background:#eee;border-radius:5px;overflow:hidden;margin:3px 0 10px}
+.bar i{display:block;height:100%;background:var(--k)}
+.pos{color:#0a7a2f}.neg{color:#c00}
+.em{color:#777;padding:10px 0}
+#lg{min-height:100vh;display:grid;place-items:center;background:var(--y);padding:16px}
+#lg form{background:#fff;border-radius:16px;padding:24px;width:min(360px,100%);text-align:center}
+#lg img{width:150px;border-radius:12px;margin-bottom:10px}
+#lg input{margin-bottom:10px;text-align:center}
+#lm{color:#c00;min-height:22px}
+#ts{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;background:#000;color:var(--y);padding:10px 18px;border-radius:8px;font-weight:700}
+header select{width:auto;background:#222;color:#fff;border-color:#444;padding:7px}
+.it input{margin-top:6px}
+#md{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:9;padding:16px}
+.mb{background:#fff;border-radius:12px;padding:18px;width:min(340px,100%)}.mb p{margin:0 0 12px;font-weight:700}.mb input{margin-bottom:12px}.mb .btn{margin-inline-end:8px}
+@media(max-width:560px){.ln{grid-template-columns:2fr 1fr 1fr auto}}
+</style>
+</head>
+<body>
+
+<div id="lg">
+<form id="lf">
+<img src="logo.png" alt="Zius">
+<p id="lt" style="font-weight:700;margin:0 0 12px"></p>
+<input id="lp" type="password" data-i="pw" autocomplete="current-password">
+<input id="lp2" type="password" data-i="pw2" autocomplete="new-password" hidden>
+<div id="lm"></div>
+<button class="btn" style="width:100%" data-i="enter"></button>
+</form>
+</div>
+
+<div id="ap" hidden>
+<header>
+<img src="logo.png" alt="Zius">
+<h1 data-i="app"></h1>
+<select id="br"></select>
+<select id="lb"><option value="ar">العربية</option><option value="en">English</option><option value="it">Italiano</option><option value="es">Español</option></select>
+<button class="btn" id="ob" data-i="out"></button>
+</header>
+<nav id="nv">
+<button data-v="d" data-i="d"></button>
+<button data-v="b" data-i="bkt"></button>
+<button data-v="s" data-i="s"></button>
+<button data-v="e" data-i="e"></button>
+<button data-v="st" data-i="st"></button>
+</nav>
+<main>
+
+<section id="v-d">
+<div class="row">
+<div><label data-i="month"></label><input type="month" id="mf"></div>
+<div style="align-self:end"><button class="btn s" id="ma" data-i="all"></button></div>
+</div>
+<div class="grid" id="cd"></div>
+<h3 data-i="bycat"></h3><div id="bc"></div>
+<h3 data-i="bymon"></h3><div class="w" id="bm"></div>
+<h3 data-i="brcmp"></h3><div class="w" id="bcmp"></div>
+</section>
+
+<section id="v-b">
+<h3 data-i="newb"></h3>
+<form id="fb">
+<div class="row">
+<div><label data-i="cust"></label><input id="bn" required></div>
+<div><label data-i="phone"></label><input id="bp" type="tel"></div>
+<div><label data-i="date"></label><input type="date" id="bd" required></div>
+<div><label data-i="time"></label><input type="time" id="bt" required></div>
+<div><label data-i="svc"></label><select id="bs"></select></div>
+<div><label data-i="price"></label><input type="number" id="bq" min="0" step="0.01"></div>
+<div><label data-i="note"></label><input id="bo"></div>
+</div>
+<button class="btn" data-i="addb"></button>
+</form>
+<h3 data-i="bkt"></h3>
+<div class="w" id="bl"></div>
+</section>
+
+<section id="v-s">
+<h3 data-i="newinv"></h3>
+<form id="fs">
+<div class="row">
+<div><label data-i="cust"></label><input id="sc"></div>
+<div><label data-i="date"></label><input type="date" id="sd" required></div>
+<div><label data-i="pay"></label><select id="sp"></select></div>
+</div>
+<div class="ln h"><span data-i="item"></span><span data-i="qty"></span><span data-i="price"></span><span></span></div>
+<div id="lines"></div>
+<button type="button" class="btn s" id="al" data-i="addl"></button>
+<div class="tot"><span data-i="total"></span>: <span id="tt"></span></div>
+<button class="btn" data-i="savei"></button>
+</form>
+<h3 data-i="s"></h3>
+<div class="w" id="sl"></div>
+</section>
+
+<section id="v-e">
+<h3 data-i="newexp"></h3>
+<form id="fe">
+<div class="row">
+<div><label data-i="date"></label><input type="date" id="ed" required></div>
+<div><label data-i="cat"></label><select id="ec"></select></div>
+<div><label data-i="desc"></label><input id="eds"></div>
+<div><label data-i="amt"></label><input type="number" id="ea" min="0.01" step="0.01" required></div>
+</div>
+<button class="btn" data-i="adde"></button>
+</form>
+<h3 data-i="e"></h3>
+<div class="w" id="el"></div>
+</section>
+
+<section id="v-st">
+<h3 data-i="brs"></h3>
+<div class="w" id="brl"></div>
+<div class="row"><div><label data-i="newbr"></label><input id="nbn"></div></div>
+<button class="btn" id="abr" data-i="addbr"></button>
+<h3 data-i="shop"></h3>
+<div class="row">
+<div><label data-i="shop"></label><input id="ss"></div>
+<div><label data-i="cur"></label><select id="sr"></select></div>
+</div>
+<button class="btn" id="sv" data-i="savs"></button>
+<h3 data-i="chpw"></h3>
+<div class="row"><div><input type="password" id="np" autocomplete="new-password"></div></div>
+<button class="btn" id="cp" data-i="savs"></button>
+<h3 data-i="backup"></h3>
+<p class="em" data-i="bnote"></p>
+<button class="btn" id="ex" data-i="exb"></button>
+<button class="btn s" id="im" data-i="imb"></button>
+<input type="file" id="fi" accept=".json,application/json" hidden>
+</section>
+
+</main>
+</div>
+<div id="md" hidden><div class="mb"><p id="mt"></p><input id="mi" hidden><button class="btn" id="my"></button><button class="btn s" id="mn"></button></div></div>
+<div id="ts" hidden></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={
+ar:{app:'Zius لإدارة الأعمال',d:'لوحة التحكم',s:'فواتير البيع',e:'المصروفات',st:'الإعدادات',out:'خروج',pw:'كلمة المرور',pw2:'تأكيد كلمة المرور',enter:'دخول',setpw:'اختر كلمة مرور للبرنامج',loginp:'سجّل الدخول',pwerr:'كلمتا المرور غير متطابقتين أو أقل من 4 أحرف',bad:'كلمة المرور غير صحيحة',rev:'الإيرادات',exps:'المصروفات',net:'صافي الربح',cnt:'عدد الفواتير',month:'الشهر',all:'كل الفترات',bycat:'المصروفات حسب النوع',bymon:'ملخص شهري',mon:'الشهر',newinv:'فاتورة بيع جديدة',cust:'اسم الزبون',date:'التاريخ',pay:'طريقة الدفع',cash:'نقدًا',card:'بطاقة',tr:'تحويل',item:'الخدمة / الصنف',qty:'الكمية',price:'السعر',addl:'إضافة بند',total:'الإجمالي',savei:'حفظ الفاتورة',no:'رقم',print:'طباعة',del:'حذف',conf:'تأكيد الحذف؟',newexp:'مصروف جديد',cat:'النوع',desc:'البيان',amt:'المبلغ',adde:'إضافة المصروف',elec:'كهرباء',water:'ماء',gas:'غاز',maint:'صيانة',rent:'إيجار',sal:'رواتب',sup:'مشتريات ومستلزمات',oth:'أخرى',shop:'اسم المحل',cur:'العملة',lang:'English',savs:'حفظ',backup:'نسخ احتياطي',exb:'تصدير نسخة احتياطية',imb:'استيراد نسخة احتياطية',impok:'تم الاستيراد',impbad:'ملف غير صالح',impc:'سيتم استبدال الفواتير والمصروفات الحالية. متابعة؟',bnote:'البيانات محفوظة على هذا الجهاز وفي هذا المتصفح فقط. صدّر نسخة احتياطية باستمرار، واستوردها لنقل بياناتك لأي جهاز.',empty:'لا توجد بيانات بعد',chpw:'تغيير كلمة المرور',EGP:'جنيه مصري',USD:'دولار أمريكي',EUR:'يورو',SAR:'ريال سعودي',AED:'درهم إماراتي',saved:'تم الحفظ',invalid:'أضف بندًا واحدًا على الأقل بكمية وسعر'},
+en:{app:'Zius Business Manager',d:'Dashboard',s:'Sales invoices',e:'Expenses',st:'Settings',out:'Log out',pw:'Password',pw2:'Confirm password',enter:'Log in',setpw:'Choose a password for the app',loginp:'Log in',pwerr:'Passwords do not match or are shorter than 4 characters',bad:'Wrong password',rev:'Revenue',exps:'Expenses',net:'Net profit',cnt:'Invoices',month:'Month',all:'All time',bycat:'Expenses by type',bymon:'Monthly summary',mon:'Month',newinv:'New sales invoice',cust:'Customer name',date:'Date',pay:'Payment method',cash:'Cash',card:'Card',tr:'Transfer',item:'Service / item',qty:'Qty',price:'Price',addl:'Add line',total:'Total',savei:'Save invoice',no:'No.',print:'Print',del:'Delete',conf:'Delete this entry?',newexp:'New expense',cat:'Type',desc:'Description',amt:'Amount',adde:'Add expense',elec:'Electricity',water:'Water',gas:'Gas',maint:'Maintenance',rent:'Rent',sal:'Salaries',sup:'Supplies',oth:'Other',shop:'Shop name',cur:'Currency',lang:'العربية',savs:'Save',backup:'Backup',exb:'Export backup',imb:'Import backup',impok:'Imported',impbad:'Invalid file',impc:'This replaces your current invoices and expenses. Continue?',bnote:'Data is stored on this device and in this browser only. Export a backup regularly, and import it to move your data to another device.',empty:'Nothing here yet',chpw:'Change password',EGP:'Egyptian pound',USD:'US dollar',EUR:'Euro',SAR:'Saudi riyal',AED:'UAE dirham',saved:'Saved',invalid:'Add at least one line with a quantity and price'}
+};
+Object.assign(T.ar,{impc:'سيتم استبدال الفواتير والمصروفات والحجوزات الحالية. متابعة؟',bkt:'المواعيد',newb:'حجز جديد',phone:'الهاتف',time:'الوقت',svc:'الخدمة',note:'ملاحظات',cut:'قص شعر',beard:'لحية',both:'قص + لحية',blow:'استشوار',facial:'تنظيف بشرة',pkg:'باكدج كاملة',booked:'محجوز',done:'تم',canc:'ملغي',addb:'إضافة الحجز',fin:'إتمام',cancel:'إلغاء',taken:'هذا الموعد محجوز بالفعل',tod:'حجوزات اليوم',status:'الحالة'});
+Object.assign(T.en,{impc:'This replaces your current invoices, expenses and appointments. Continue?',bkt:'Appointments',newb:'New booking',phone:'Phone',time:'Time',svc:'Service',note:'Notes',cut:'Haircut',beard:'Beard',both:'Haircut + beard',blow:'Blow-dry',facial:'Facial cleansing',pkg:'Full package',booked:'Booked',done:'Done',canc:'Cancelled',addb:'Add booking',fin:'Complete',cancel:'Cancel',taken:'This time slot is already booked',tod:'Today’s bookings',status:'Status'});
+Object.assign(T.ar,{yes:'تأكيد',br:'الفرع',brs:'الفروع',newbr:'اسم الفرع',addbr:'إضافة فرع',rename:'تعديل الاسم',defbr:'الفرع الرئيسي',brcmp:'مقارنة الفروع',lastbr:'لازم يفضل فرع واحد على الأقل',brconf:'حذف الفرع مع كل فواتيره ومصروفاته ومواعيده؟'});
+Object.assign(T.en,{yes:'Confirm',br:'Branch',brs:'Branches',newbr:'Branch name',addbr:'Add branch',rename:'Rename',defbr:'Main branch',brcmp:'Branch comparison',lastbr:'At least one branch must remain',brconf:'Delete this branch with all its invoices, expenses and appointments?'});
+T.it={app:'Zius Gestione Aziendale',d:'Dashboard',s:'Fatture di vendita',e:'Spese',st:'Impostazioni',out:'Esci',pw:'Password',pw2:'Conferma password',enter:'Accedi',setpw:'Scegli una password per l’app',loginp:'Accedi',pwerr:'Le password non coincidono o hanno meno di 4 caratteri',bad:'Password errata',rev:'Ricavi',exps:'Spese',net:'Utile netto',cnt:'Fatture',month:'Mese',all:'Tutto il periodo',bycat:'Spese per tipo',bymon:'Riepilogo mensile',mon:'Mese',newinv:'Nuova fattura di vendita',cust:'Nome cliente',date:'Data',pay:'Metodo di pagamento',cash:'Contanti',card:'Carta',tr:'Bonifico',item:'Servizio / articolo',qty:'Qtà',price:'Prezzo',addl:'Aggiungi riga',total:'Totale',savei:'Salva fattura',no:'N.',print:'Stampa',del:'Elimina',conf:'Eliminare questa voce?',newexp:'Nuova spesa',cat:'Tipo',desc:'Descrizione',amt:'Importo',adde:'Aggiungi spesa',elec:'Elettricità',water:'Acqua',gas:'Gas',maint:'Manutenzione',rent:'Affitto',sal:'Stipendi',sup:'Forniture',oth:'Altro',shop:'Nome del negozio',cur:'Valuta',savs:'Salva',backup:'Backup',exb:'Esporta backup',imb:'Importa backup',impok:'Importato',impbad:'File non valido',impc:'Fatture, spese e appuntamenti attuali verranno sostituiti. Continuare?',bnote:'I dati sono salvati solo su questo dispositivo e in questo browser. Esporta un backup regolarmente e importalo per spostare i dati su un altro dispositivo.',empty:'Ancora nulla',chpw:'Cambia password',EGP:'Sterlina egiziana',USD:'Dollaro USA',EUR:'Euro',SAR:'Riyal saudita',AED:'Dirham degli Emirati',saved:'Salvato',invalid:'Aggiungi almeno una riga con quantità e prezzo',bkt:'Appuntamenti',newb:'Nuova prenotazione',phone:'Telefono',time:'Ora',svc:'Servizio',note:'Note',cut:'Taglio',beard:'Barba',both:'Taglio + barba',blow:'Asciugatura (phon)',facial:'Pulizia del viso',pkg:'Pacchetto completo',booked:'Prenotato',done:'Completato',canc:'Annullato',addb:'Aggiungi prenotazione',fin:'Completa',cancel:'Annulla',taken:'Questo orario è già prenotato',tod:'Prenotazioni di oggi',status:'Stato',yes:'Conferma',br:'Filiale',brs:'Filiali',newbr:'Nome filiale',addbr:'Aggiungi filiale',rename:'Rinomina',defbr:'Sede principale',brcmp:'Confronto filiali',lastbr:'Deve restare almeno una filiale',brconf:'Eliminare la filiale con tutte le sue fatture, spese e appuntamenti?'};
+T.es={app:'Zius Gestión de Negocio',d:'Panel',s:'Facturas de venta',e:'Gastos',st:'Ajustes',out:'Salir',pw:'Contraseña',pw2:'Confirmar contraseña',enter:'Entrar',setpw:'Elige una contraseña para la app',loginp:'Inicia sesión',pwerr:'Las contraseñas no coinciden o tienen menos de 4 caracteres',bad:'Contraseña incorrecta',rev:'Ingresos',exps:'Gastos',net:'Beneficio neto',cnt:'Facturas',month:'Mes',all:'Todo el periodo',bycat:'Gastos por tipo',bymon:'Resumen mensual',mon:'Mes',newinv:'Nueva factura de venta',cust:'Nombre del cliente',date:'Fecha',pay:'Método de pago',cash:'Efectivo',card:'Tarjeta',tr:'Transferencia',item:'Servicio / artículo',qty:'Cant.',price:'Precio',addl:'Añadir línea',total:'Total',savei:'Guardar factura',no:'N.º',print:'Imprimir',del:'Eliminar',conf:'¿Eliminar esta entrada?',newexp:'Nuevo gasto',cat:'Tipo',desc:'Descripción',amt:'Importe',adde:'Añadir gasto',elec:'Electricidad',water:'Agua',gas:'Gas',maint:'Mantenimiento',rent:'Alquiler',sal:'Salarios',sup:'Suministros',oth:'Otro',shop:'Nombre del local',cur:'Moneda',savs:'Guardar',backup:'Copia de seguridad',exb:'Exportar copia',imb:'Importar copia',impok:'Importado',impbad:'Archivo no válido',impc:'Se reemplazarán las facturas, gastos y citas actuales. ¿Continuar?',bnote:'Los datos se guardan solo en este dispositivo y en este navegador. Exporta una copia con regularidad e impórtala para llevar tus datos a otro dispositivo.',empty:'Todavía no hay nada',chpw:'Cambiar contraseña',EGP:'Libra egipcia',USD:'Dólar estadounidense',EUR:'Euro',SAR:'Riyal saudí',AED:'Dírham de los EAU',saved:'Guardado',invalid:'Añade al menos una línea con cantidad y precio',bkt:'Citas',newb:'Nueva cita',phone:'Teléfono',time:'Hora',svc:'Servicio',note:'Notas',cut:'Corte de pelo',beard:'Barba',both:'Corte + barba',blow:'Secado con secador',facial:'Limpieza facial',pkg:'Paquete completo',booked:'Reservada',done:'Completada',canc:'Cancelada',addb:'Añadir cita',fin:'Completar',cancel:'Cancelar',taken:'Esa hora ya está reservada',tod:'Citas de hoy',status:'Estado',yes:'Confirmar',br:'Sucursal',brs:'Sucursales',newbr:'Nombre de la sucursal',addbr:'Añadir sucursal',rename:'Renombrar',defbr:'Sucursal principal',brcmp:'Comparación de sucursales',lastbr:'Debe quedar al menos una sucursal',brconf:'¿Eliminar la sucursal con todas sus facturas, gastos y citas?'};
+const CURS=['EGP','USD','EUR','SAR','AED'],SY={ar:{EGP:'ج.م',USD:'$',EUR:'€',SAR:'ر.س',AED:'د.إ'},en:{EGP:'EGP',USD:'$',EUR:'€',SAR:'SAR',AED:'AED'}};
+SY.it=SY.es=SY.en;const SV=['cut','beard','both','blow','facial','pkg','oth'];
+const CATS=['elec','water','gas','maint','rent','sal','sup','oth'];
+let D;
+try{D=JSON.parse(localStorage.zius||'null')}catch(e){}
+D=D||{sales:[],exp:[],set:{}};D.book=D.book||[];
+D.set=Object.assign({lang:'ar',cur:'EUR',shop:'Zius',pw:''},D.set);
+if(!CURS.includes(D.set.cur))D.set.cur='EUR';
+const save=()=>localStorage.zius=JSON.stringify(D);
+const L=()=>D.set.lang,t=k=>T[L()][k]||k;
+const fm=n=>(+n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+SY[L()][D.set.cur];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const toast=m=>{const e=$('#ts');e.textContent=m;e.hidden=false;setTimeout(()=>e.hidden=true,1800)};
+const h=async s=>{if(crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}return btoa(unescape(encodeURIComponent(s)))};
+if(!Array.isArray(D.br)||!D.br.length)D.br=[{id:1,name:'',def:1}];
+D.br.forEach(b=>{if(!b.def&&Object.values(T).some(l=>l.defbr===b.name))b.def=1});
+D.pr=D.pr||{};
+if(!D.br.some(b=>b.id==D.cb))D.cb=D.br[0].id;
+['sales','exp','book'].forEach(k=>D[k].forEach(x=>{if(!x.b)x.b=D.br[0].id}));
+const cur=a=>a.filter(x=>x.b==D.cb),bn=b=>b.def?t('defbr'):b.name,brName=id=>{const b=D.br.find(b=>b.id==id);return b?bn(b):''};
+const lastP=k=>(D.pr[D.cb]||{})[k],lastSet=(k,p)=>{if(k!='oth'&&p>0)(D.pr[D.cb]=D.pr[D.cb]||{})[k]=p};
+const svOpts=sel=>{const v=sel.value;sel.innerHTML=SV.map(k=>`<option value="${k}">${t(k)}</option>`).join('');if(v)sel.value=v};
+const dlg=(msg,val)=>new Promise(res=>{
+ const m=$('#md'),i=$('#mi');$('#mt').textContent=msg;$('#my').textContent=t('yes');$('#mn').textContent=t('cancel');
+ i.hidden=val===undefined;if(!i.hidden)i.value=val;m.hidden=false;
+ const end=v=>{m.hidden=true;$('#my').onclick=$('#mn').onclick=null;res(v)};
+ $('#my').onclick=()=>end(i.hidden?true:i.value);$('#mn').onclick=()=>end(i.hidden?false:null);
+ if(!i.hidden)i.focus();
+});
+const askC=m=>dlg(m),askP=(m,v)=>dlg(m,v);
+const fill=(s,ks)=>{const v=s.value;s.innerHTML=ks.map(k=>`<option value="${k}">${t(k)}</option>`).join('');if(v)s.value=v};
+
+function applyLang(){
+ document.documentElement.lang=L();document.documentElement.dir=L()=='ar'?'rtl':'ltr';
+ $$('[data-i]').forEach(e=>{const v=t(e.dataset.i);e.placeholder!==undefined&&e.tagName=='INPUT'?e.placeholder=v:e.textContent=v});
+ $('#lb').value=L();
+ $('#lt').textContent=t(D.set.pw?'loginp':'setpw');
+ fill($('#sp'),['cash','card','tr']);fill($('#ec'),CATS);fill($('#sr'),CURS);fill($('#bs'),SV);$$('#lines .n').forEach(svOpts);$$('#lines .o').forEach(o=>o.placeholder=t('item'));
+ render();
+}
+
+function show(v){
+ $$('section').forEach(s=>s.hidden=s.id!='v-'+v);
+ $$('#nv button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));
+}
+
+/* login */
+$('#lp2').hidden=!!D.set.pw;
+$('#lf').onsubmit=async e=>{
+ e.preventDefault();const p=$('#lp').value;
+ if(!D.set.pw){
+  if(p.length<4||p!==$('#lp2').value){$('#lm').textContent=t('pwerr');return}
+  D.set.pw=await h(p);save();
+ }else if(await h(p)!==D.set.pw){$('#lm').textContent=t('bad');return}
+ sessionStorage.ok=1;unlock();
+};
+function unlock(){$('#lg').hidden=true;$('#ap').hidden=false;$('#lp').value='';$('#lm').textContent='';show('d')}
+$('#ob').onclick=()=>{sessionStorage.removeItem('ok');$('#ap').hidden=true;$('#lg').hidden=false;$('#lp2').hidden=true;applyLang()};
+$('#lb').onchange=()=>{D.set.lang=$('#lb').value;save();applyLang()};
+$('#nv').onclick=e=>{if(e.target.dataset.v){show(e.target.dataset.v);render()}};
+
+/* invoice lines */
+function addLine(){
+ const r=document.createElement('div');r.className='ln';
+ r.innerHTML='<div class="it"><select class="n"></select><input class="o" hidden></div><input class="q" type="number" min="1" step="1" value="1"><input class="p" type="number" min="0" step="0.01"><button type="button" class="btn r">×</button>';
+ const sel=r.querySelector('.n');svOpts(sel);r.querySelector('.o').placeholder=t('item');
+ r.querySelector('.p').value=lastP(sel.value)||'';
+ $('#lines').append(r);
+}
+function calc(){$('#tt').textContent=fm($$('#lines .ln').reduce((s,r)=>s+(+r.querySelector('.q').value||0)*(+r.querySelector('.p').value||0),0))}
+function resetInv(){$('#fs').reset();$('#lines').innerHTML='';addLine();$('#sd').value=today();calc()}
+$('#al').onclick=addLine;
+$('#lines').oninput=calc;
+$('#lines').onchange=e=>{if(e.target.matches('.n')){const r=e.target.closest('.ln');r.querySelector('.o').hidden=e.target.value!='oth';r.querySelector('.p').value=lastP(e.target.value)||'';calc()}};
+$('#lines').onclick=e=>{if(e.target.tagName=='BUTTON'){e.target.parentNode.remove();if(!$('#lines .ln'))addLine();calc()}};
+$('#fs').onsubmit=e=>{
+ e.preventDefault();
+ const lines=$$('#lines .ln').map(r=>{const k=r.querySelector('.n').value;return{k,n:k=='oth'?(r.querySelector('.o').value.trim()||t('oth')):t(k),q:+r.querySelector('.q').value||0,p:+r.querySelector('.p').value||0}}).filter(l=>l.q>0&&l.p>0);
+ if(!lines.length){toast(t('invalid'));return}
+ lines.forEach(l=>lastSet(l.k,l.p));
+ D.sales.push({b:D.cb,id:Date.now(),no:Math.max(0,...cur(D.sales).map(x=>x.no))+1,cust:$('#sc').value.trim(),date:$('#sd').value,pay:$('#sp').value,lines,total:lines.reduce((s,l)=>s+l.q*l.p,0)});
+ save();resetInv();render();toast(t('saved'));
+};
+
+/* expenses */
+$('#fe').onsubmit=e=>{
+ e.preventDefault();
+ D.exp.push({b:D.cb,id:Date.now(),date:$('#ed').value,cat:$('#ec').value,desc:$('#eds').value.trim(),amt:+$('#ea').value});
+ save();$('#eds').value='';$('#ea').value='';render();toast(t('saved'));
+};
+
+/* list actions */
+async function act(e){
+ const b=e.target.closest('button');if(!b)return;
+ const id=+b.dataset.id,k=b.dataset.k;
+ if(b.dataset.a=='pr')return pr(id);
+ if(!await askC(t('conf')))return;
+ D[k]=D[k].filter(x=>x.id!=id);save();render();
+}
+$('#sl').onclick=act;$('#el').onclick=act;
+
+function pr(id){
+ const v=D.sales.find(x=>x.id==id),w=open('','_blank');if(!w)return;
+ w.document.write(`<html dir="${document.documentElement.dir}"><head><meta charset="utf-8"><title>#${v.no}</title><style>body{font-family:Tahoma,Arial,sans-serif;max-width:700px;margin:auto;padding:24px}img{width:100px;border-radius:8px}table{width:100%;border-collapse:collapse;margin:16px 0}td,th{border-bottom:1px solid #ccc;padding:6px;text-align:start}</style></head><body><img src="${new URL('logo.png',location.href).href}"><h2>${esc(D.set.shop)} - ${esc(brName(v.b))} #${v.no}</h2><p>${t('cust')}: ${esc(v.cust||'-')}<br>${t('date')}: ${v.date}<br>${t('pay')}: ${t(v.pay)}</p><table><tr><th>${t('item')}</th><th>${t('qty')}</th><th>${t('price')}</th><th>${t('total')}</th></tr>${v.lines.map(l=>`<tr><td>${esc(l.n)}</td><td>${l.q}</td><td>${fm(l.p)}</td><td>${fm(l.q*l.p)}</td></tr>`).join('')}</table><h3>${t('total')}: ${fm(v.total)}</h3><script>onload=()=>print()<\/script></body></html>`);
+ w.document.close();
+}
+
+/* render */
+const fillBr=()=>{$('#br').innerHTML=D.br.map(b=>`<option value="${b.id}">${esc(bn(b))}</option>`).join('');$('#br').value=D.cb};
+function render(){
+ fillBr();
+ const SA=cur(D.sales),EA=cur(D.exp),BA=cur(D.book);
+ const m=$('#mf').value,f=a=>m?a.filter(x=>x.date.startsWith(m)):a;
+ const S=f(SA),E=f(EA),R=sum(S,'total'),X=sum(E,'amt'),N=R-X;
+ $('#cd').innerHTML=`<div class="c"><small>${t('rev')}</small><b class="pos">${fm(R)}</b></div><div class="c"><small>${t('exps')}</small><b class="neg">${fm(X)}</b></div><div class="c"><small>${t('net')}</small><b class="${N<0?'neg':'pos'}">${fm(N)}</b></div><div class="c"><small>${t('cnt')}</small><b>${S.length}</b></div><div class="c"><small>${t('tod')}</small><b>${BA.filter(x=>x.date==today()&&x.st=='bk').length}</b></div>`;
+ const rows=CATS.map(c=>[c,sum(E.filter(x=>x.cat==c),'amt')]).filter(r=>r[1]>0);
+ $('#bc').innerHTML=rows.length?rows.map(([c,v])=>`<div>${t(c)}: <b>${fm(v)}</b> (${Math.round(v/X*100)}%)<div class="bar"><i style="width:${v/X*100}%"></i></div></div>`).join(''):`<div class="em">${t('empty')}</div>`;
+ const ms=[...new Set([...SA,...EA].map(x=>x.date.slice(0,7)))].sort().reverse().slice(0,6);
+ $('#bm').innerHTML=ms.length?`<table><tr><th>${t('mon')}</th><th>${t('rev')}</th><th>${t('exps')}</th><th>${t('net')}</th></tr>${ms.map(k=>{const r=sum(SA.filter(x=>x.date.startsWith(k)),'total'),x=sum(EA.filter(x=>x.date.startsWith(k)),'amt'),n=r-x;return`<tr><td>${k}</td><td>${fm(r)}</td><td>${fm(x)}</td><td class="${n<0?'neg':'pos'}">${fm(n)}</td></tr>`}).join('')}</table>`:`<div class="em">${t('empty')}</div>`;
+ const ds=[...SA].sort((a,b)=>b.date.localeCompare(a.date)||b.no-a.no);
+ $('#sl').innerHTML=ds.length?`<table><tr><th>${t('no')}</th><th>${t('date')}</th><th>${t('cust')}</th><th>${t('pay')}</th><th>${t('total')}</th><th></th></tr>${ds.map(v=>`<tr><td>${v.no}</td><td>${v.date}</td><td>${esc(v.cust||'-')}</td><td>${t(v.pay)}</td><td>${fm(v.total)}</td><td><button class="btn s" data-a="pr" data-id="${v.id}">${t('print')}</button> <button class="btn r" data-k="sales" data-id="${v.id}">${t('del')}</button></td></tr>`).join('')}</table>`:`<div class="em">${t('empty')}</div>`;
+ const de=[...EA].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+ $('#el').innerHTML=de.length?`<table><tr><th>${t('date')}</th><th>${t('cat')}</th><th>${t('desc')}</th><th>${t('amt')}</th><th></th></tr>${de.map(v=>`<tr><td>${v.date}</td><td>${t(v.cat)}</td><td>${esc(v.desc||'-')}</td><td>${fm(v.amt)}</td><td><button class="btn r" data-k="exp" data-id="${v.id}">${t('del')}</button></td></tr>`).join('')}</table>`:`<div class="em">${t('empty')}</div>`;
+ const bs=[...BA].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ $('#bl').innerHTML=bs.length?`<table><tr><th>${t('date')}</th><th>${t('time')}</th><th>${t('cust')}</th><th>${t('svc')}</th><th>${t('price')}</th><th>${t('status')}</th><th></th></tr>${bs.map(v=>`<tr><td>${v.date}</td><td>${v.time}</td><td>${esc(v.cust)}${v.ph?'<br><small>'+esc(v.ph)+'</small>':''}</td><td>${t(v.sv)}${v.note?'<br><small>'+esc(v.note)+'</small>':''}</td><td>${v.p?fm(v.p):'-'}</td><td>${t({bk:'booked',dn:'done',cx:'canc'}[v.st])}</td><td>${v.st=='bk'?`<button class="btn s" data-a="dn" data-id="${v.id}">${t('fin')}</button> <button class="btn s" data-a="cx" data-id="${v.id}">${t('cancel')}</button> `:''}<button class="btn r" data-a="del" data-id="${v.id}">${t('del')}</button></td></tr>`).join('')}</table>`:`<div class="em">${t('empty')}</div>`;
+ const bf=a=>m?a.filter(x=>x.date.startsWith(m)):a;
+ $('#bcmp').innerHTML=`<table><tr><th>${t('br')}</th><th>${t('rev')}</th><th>${t('exps')}</th><th>${t('net')}</th></tr>${D.br.map(b=>{const r=sum(bf(D.sales.filter(x=>x.b==b.id)),'total'),x=sum(bf(D.exp.filter(x=>x.b==b.id)),'amt'),n=r-x;return`<tr><td>${esc(bn(b))}</td><td>${fm(r)}</td><td>${fm(x)}</td><td class="${n<0?'neg':'pos'}">${fm(n)}</td></tr>`}).join('')}</table>`;
+ $('#brl').innerHTML=`<table>${D.br.map(b=>`<tr><td>${esc(bn(b))}</td><td><button class="btn s" data-a="rn" data-id="${b.id}">${t('rename')}</button> <button class="btn r" data-a="dl" data-id="${b.id}">${t('del')}</button></td></tr>`).join('')}</table>`;
+ $('#ss').value=D.set.shop;$('#sr').value=D.set.cur;calc();
+}
+$('#br').onchange=()=>{D.cb=+$('#br').value;save();resetInv();render()};
+$('#abr').onclick=()=>{const n=$('#nbn').value.trim();if(!n)return;const id=Math.max(0,...D.br.map(b=>b.id))+1;D.br.push({id,name:n});D.cb=id;$('#nbn').value='';save();resetInv();render();toast(t('saved'))};
+$('#brl').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const id=+b.dataset.id,x=D.br.find(v=>v.id==id);if(!x)return;
+ if(b.dataset.a=='rn'){const n=await askP(t('newbr'),bn(x));if(n&&n.trim()){x.name=n.trim();delete x.def;save();render()}}
+ else{if(D.br.length<2){toast(t('lastbr'));return}if(!await askC(t('brconf')))return;D.br=D.br.filter(v=>v.id!=id);['sales','exp','book'].forEach(k=>D[k]=D[k].filter(v=>v.b!=id));delete D.pr[id];if(D.cb==id)D.cb=D.br[0].id;save();resetInv();render();toast('✓')}
+};
+$('#mf').onchange=render;
+$('#ma').onclick=()=>{$('#mf').value='';render()};
+
+/* bookings */
+$('#fb').onsubmit=e=>{
+ e.preventDefault();const d=$('#bd').value,tm=$('#bt').value;
+ if(cur(D.book).some(x=>x.st=='bk'&&x.date==d&&x.time==tm)){toast(t('taken'));return}
+ D.book.push({b:D.cb,id:Date.now(),cust:$('#bn').value.trim(),ph:$('#bp').value.trim(),date:d,time:tm,sv:$('#bs').value,p:+$('#bq').value||0,note:$('#bo').value.trim(),st:'bk'});
+ lastSet($('#bs').value,+$('#bq').value);save();$('#bn').value=$('#bp').value=$('#bq').value=$('#bo').value='';render();toast(t('saved'));
+};
+$('#bs').onchange=()=>{$('#bq').value=lastP($('#bs').value)||''};
+$('#bl').onclick=async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const x=D.book.find(v=>v.id==b.dataset.id);if(!x)return;
+ if(b.dataset.a=='dn'){
+  x.st='dn';
+  if(x.p>0)D.sales.push({b:x.b,id:Date.now(),no:Math.max(0,...D.sales.filter(v=>v.b==x.b).map(v=>v.no))+1,cust:x.cust,date:x.date,pay:'cash',lines:[{n:t(x.sv)+(x.note?' - '+x.note:''),q:1,p:x.p}],total:x.p});
+ }else if(b.dataset.a=='cx')x.st='cx';
+ else{if(!await askC(t('conf')))return;D.book=D.book.filter(v=>v!=x)}
+ save();render();
+};
+
+/* settings + backup */
+$('#sv').onclick=()=>{D.set.shop=$('#ss').value.trim()||'Zius';D.set.cur=$('#sr').value;save();render();toast(t('saved'))};
+$('#cp').onclick=async()=>{const p=$('#np').value;if(p.length<4){toast(t('pwerr'));return}D.set.pw=await h(p);save();$('#np').value='';toast(t('saved'))};
+$('#ex').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({br:D.br,cb:D.cb,pr:D.pr,sales:D.sales,exp:D.exp,book:D.book,shop:D.set.shop,cur:D.set.cur})],{type:'application/json'}));
+ a.download='zius-backup-'+today()+'.json';a.click();
+};
+$('#im').onclick=()=>$('#fi').click();
+$('#fi').onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();
+ r.onload=async()=>{
+  try{
+   const j=JSON.parse(r.result);
+   if(!Array.isArray(j.sales)||!Array.isArray(j.exp))throw 0;
+   if(!await askC(t('impc')))return;
+   if(Array.isArray(j.br)&&j.br.length){D.br=j.br;D.cb=j.br.some(b=>b.id==j.cb)?j.cb:j.br[0].id;D.pr=j.pr||{}}
+   D.sales=j.sales;D.exp=j.exp;D.book=Array.isArray(j.book)?j.book:[];if(j.shop)D.set.shop=j.shop;if(CURS.includes(j.cur))D.set.cur=j.cur;
+   ['sales','exp','book'].forEach(k=>D[k].forEach(x=>{if(!D.br.some(b=>b.id==x.b))x.b=D.cb}));
+   save();resetInv();render();toast(t('impok'));
+  }catch(x){toast(t('impbad'))}
+ };
+ r.readAsText(f);e.target.value='';
+};
+
+/* start */
+resetInv();$('#ed').value=$('#bd').value=today();applyLang();
+if(sessionStorage.ok&&D.set.pw)unlock();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
