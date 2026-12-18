@@ -1,0 +1,16 @@
+{
+  "name": "Zius Barbershop Manager",
+  "short_name": "Zius Barber",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {"src": "zius-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "zius-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
