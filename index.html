@@ -50,11 +50,11 @@ th{color:#555;font-weight:600;font-size:13px}
 .bar i{display:block;height:100%;background:var(--k)}
 .pos{color:#0a7a2f}.neg{color:#c00}
 .em{color:#777;padding:10px 0}
-#lg{min-height:100vh;display:grid;place-items:center;background:var(--y);padding:16px}
-#lg form{background:#fff;border-radius:16px;padding:24px;width:min(360px,100%);text-align:center}
-#lg img{width:150px;border-radius:12px;margin-bottom:10px}
-#lg input{margin-bottom:10px;text-align:center}
-#lm{color:#c00;min-height:22px}
+#lg,#ac{min-height:100vh;display:grid;place-items:center;background:var(--y);padding:16px}
+#lg form,#ac form{background:#fff;border-radius:16px;padding:24px;width:min(360px,100%);text-align:center}
+#lg img,#ac img{width:150px;border-radius:12px;margin-bottom:10px}
+#lg input,#ac input{margin-bottom:10px;text-align:center}
+#lm,#am{color:#c00;min-height:22px}#di,#rd{font:700 18px monospace;direction:ltr;user-select:all;background:#f3f2ec;padding:8px;border-radius:8px;margin:6px 0 10px}#ak,#rk{direction:ltr}#af small{display:block;color:#555}
 #ts{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;background:#000;color:var(--y);padding:10px 18px;border-radius:8px;font-weight:700}
 header select{width:auto;background:#222;color:#fff;border-color:#444;padding:7px}
 .it input{margin-top:6px}
@@ -65,7 +65,7 @@ header select{width:auto;background:#222;color:#fff;border-color:#444;padding:7p
 </head>
 <body>
 
-<div id="lg">
+<div id="lg" hidden>
 <form id="lf">
 <img src="logo.png" alt="Zius">
 <p id="lt" style="font-weight:700;margin:0 0 12px"></p>
@@ -73,6 +73,22 @@ header select{width:auto;background:#222;color:#fff;border-color:#444;padding:7p
 <input id="lp2" type="password" data-i="pw2" autocomplete="new-password" hidden>
 <div id="lm"></div>
 <button class="btn" style="width:100%" data-i="enter"></button>
+<button type="button" class="btn s" id="fp" style="margin-top:12px" data-i="forgot"></button>
+<div id="rs" hidden style="margin-top:12px"><small data-i="actdev"></small><div id="rd"></div>
+<input id="rk" autocomplete="off" spellcheck="false" data-i="rkey"><button type="button" class="btn" id="rg" style="width:100%" data-i="rgo"></button></div>
+</form>
+</div>
+
+<div id="ac" hidden>
+<form id="af">
+<img src="logo.png" alt="Zius">
+<p style="font-weight:700;margin:0 0 12px" data-i="actt"></p>
+<small data-i="actdev"></small>
+<div id="di"></div>
+<button type="button" class="btn s" id="ad" style="margin-bottom:12px" data-i="actcopy"></button>
+<input id="ak" autocomplete="off" spellcheck="false" data-i="actkey">
+<div id="am"></div>
+<button class="btn" style="width:100%" data-i="actgo"></button>
 </form>
 </div>
 
@@ -193,6 +209,14 @@ Object.assign(T.ar,{yes:'تأكيد',br:'الفرع',brs:'الفروع',newbr:'�
 Object.assign(T.en,{yes:'Confirm',br:'Branch',brs:'Branches',newbr:'Branch name',addbr:'Add branch',rename:'Rename',defbr:'Main branch',brcmp:'Branch comparison',lastbr:'At least one branch must remain',brconf:'Delete this branch with all its invoices, expenses and appointments?'});
 T.it={app:'Zius Gestione Aziendale',d:'Dashboard',s:'Fatture di vendita',e:'Spese',st:'Impostazioni',out:'Esci',pw:'Password',pw2:'Conferma password',enter:'Accedi',setpw:'Scegli una password per l’app',loginp:'Accedi',pwerr:'Le password non coincidono o hanno meno di 4 caratteri',bad:'Password errata',rev:'Ricavi',exps:'Spese',net:'Utile netto',cnt:'Fatture',month:'Mese',all:'Tutto il periodo',bycat:'Spese per tipo',bymon:'Riepilogo mensile',mon:'Mese',newinv:'Nuova fattura di vendita',cust:'Nome cliente',date:'Data',pay:'Metodo di pagamento',cash:'Contanti',card:'Carta',tr:'Bonifico',item:'Servizio / articolo',qty:'Qtà',price:'Prezzo',addl:'Aggiungi riga',total:'Totale',savei:'Salva fattura',no:'N.',print:'Stampa',del:'Elimina',conf:'Eliminare questa voce?',newexp:'Nuova spesa',cat:'Tipo',desc:'Descrizione',amt:'Importo',adde:'Aggiungi spesa',elec:'Elettricità',water:'Acqua',gas:'Gas',maint:'Manutenzione',rent:'Affitto',sal:'Stipendi',sup:'Forniture',oth:'Altro',shop:'Nome del negozio',cur:'Valuta',savs:'Salva',backup:'Backup',exb:'Esporta backup',imb:'Importa backup',impok:'Importato',impbad:'File non valido',impc:'Fatture, spese e appuntamenti attuali verranno sostituiti. Continuare?',bnote:'I dati sono salvati solo su questo dispositivo e in questo browser. Esporta un backup regolarmente e importalo per spostare i dati su un altro dispositivo.',empty:'Ancora nulla',chpw:'Cambia password',EGP:'Sterlina egiziana',USD:'Dollaro USA',EUR:'Euro',SAR:'Riyal saudita',AED:'Dirham degli Emirati',saved:'Salvato',invalid:'Aggiungi almeno una riga con quantità e prezzo',bkt:'Appuntamenti',newb:'Nuova prenotazione',phone:'Telefono',time:'Ora',svc:'Servizio',note:'Note',cut:'Taglio',beard:'Barba',both:'Taglio + barba',blow:'Asciugatura (phon)',facial:'Pulizia del viso',pkg:'Pacchetto completo',booked:'Prenotato',done:'Completato',canc:'Annullato',addb:'Aggiungi prenotazione',fin:'Completa',cancel:'Annulla',taken:'Questo orario è già prenotato',tod:'Prenotazioni di oggi',status:'Stato',yes:'Conferma',br:'Filiale',brs:'Filiali',newbr:'Nome filiale',addbr:'Aggiungi filiale',rename:'Rinomina',defbr:'Sede principale',brcmp:'Confronto filiali',lastbr:'Deve restare almeno una filiale',brconf:'Eliminare la filiale con tutte le sue fatture, spese e appuntamenti?'};
 T.es={app:'Zius Gestión de Negocio',d:'Panel',s:'Facturas de venta',e:'Gastos',st:'Ajustes',out:'Salir',pw:'Contraseña',pw2:'Confirmar contraseña',enter:'Entrar',setpw:'Elige una contraseña para la app',loginp:'Inicia sesión',pwerr:'Las contraseñas no coinciden o tienen menos de 4 caracteres',bad:'Contraseña incorrecta',rev:'Ingresos',exps:'Gastos',net:'Beneficio neto',cnt:'Facturas',month:'Mes',all:'Todo el periodo',bycat:'Gastos por tipo',bymon:'Resumen mensual',mon:'Mes',newinv:'Nueva factura de venta',cust:'Nombre del cliente',date:'Fecha',pay:'Método de pago',cash:'Efectivo',card:'Tarjeta',tr:'Transferencia',item:'Servicio / artículo',qty:'Cant.',price:'Precio',addl:'Añadir línea',total:'Total',savei:'Guardar factura',no:'N.º',print:'Imprimir',del:'Eliminar',conf:'¿Eliminar esta entrada?',newexp:'Nuevo gasto',cat:'Tipo',desc:'Descripción',amt:'Importe',adde:'Añadir gasto',elec:'Electricidad',water:'Agua',gas:'Gas',maint:'Mantenimiento',rent:'Alquiler',sal:'Salarios',sup:'Suministros',oth:'Otro',shop:'Nombre del local',cur:'Moneda',savs:'Guardar',backup:'Copia de seguridad',exb:'Exportar copia',imb:'Importar copia',impok:'Importado',impbad:'Archivo no válido',impc:'Se reemplazarán las facturas, gastos y citas actuales. ¿Continuar?',bnote:'Los datos se guardan solo en este dispositivo y en este navegador. Exporta una copia con regularidad e impórtala para llevar tus datos a otro dispositivo.',empty:'Todavía no hay nada',chpw:'Cambiar contraseña',EGP:'Libra egipcia',USD:'Dólar estadounidense',EUR:'Euro',SAR:'Riyal saudí',AED:'Dírham de los EAU',saved:'Guardado',invalid:'Añade al menos una línea con cantidad y precio',bkt:'Citas',newb:'Nueva cita',phone:'Teléfono',time:'Hora',svc:'Servicio',note:'Notas',cut:'Corte de pelo',beard:'Barba',both:'Corte + barba',blow:'Secado con secador',facial:'Limpieza facial',pkg:'Paquete completo',booked:'Reservada',done:'Completada',canc:'Cancelada',addb:'Añadir cita',fin:'Completar',cancel:'Cancelar',taken:'Esa hora ya está reservada',tod:'Citas de hoy',status:'Estado',yes:'Confirmar',br:'Sucursal',brs:'Sucursales',newbr:'Nombre de la sucursal',addbr:'Añadir sucursal',rename:'Renombrar',defbr:'Sucursal principal',brcmp:'Comparación de sucursales',lastbr:'Debe quedar al menos una sucursal',brconf:'¿Eliminar la sucursal con todas sus facturas, gastos y citas?'};
+Object.assign(T.ar,{actt:'تفعيل البرنامج',actdev:'رقم جهازك (ابعته لمزوّد البرنامج)',actcopy:'نسخ الرقم',actkey:'كود التفعيل',actgo:'تفعيل',actbad:'كود التفعيل غير صحيح أو غير مخصص لهذا الجهاز',actexp:'انتهى الاشتراك. أدخل كود جديد',actcopied:'تم النسخ'});
+Object.assign(T.en,{actt:'Activate the app',actdev:'Your device ID (send it to the provider)',actcopy:'Copy ID',actkey:'Activation code',actgo:'Activate',actbad:'Invalid code, or not issued for this device',actexp:'Subscription expired. Enter a new code',actcopied:'Copied'});
+Object.assign(T.it,{actt:'Attiva l’app',actdev:'ID del dispositivo (invialo al fornitore)',actcopy:'Copia ID',actkey:'Codice di attivazione',actgo:'Attiva',actbad:'Codice non valido o non emesso per questo dispositivo',actexp:'Abbonamento scaduto. Inserisci un nuovo codice',actcopied:'Copiato'});
+Object.assign(T.es,{actt:'Activar la app',actdev:'ID de tu dispositivo (envíalo al proveedor)',actcopy:'Copiar ID',actkey:'Código de activación',actgo:'Activar',actbad:'Código no válido o no emitido para este dispositivo',actexp:'Suscripción vencida. Introduce un código nuevo',actcopied:'Copiado'});
+Object.assign(T.ar,{forgot:'نسيت كلمة المرور؟',rkey:'كود إعادة التعيين',rgo:'إعادة تعيين',rok:'تم. اختر كلمة مرور جديدة (بياناتك سليمة)',rexp:'انتهت صلاحية الكود. اطلب كود جديد'});
+Object.assign(T.en,{forgot:'Forgot password?',rkey:'Reset code',rgo:'Reset',rok:'Done. Choose a new password (your data is intact)',rexp:'Code expired. Request a new one'});
+Object.assign(T.it,{forgot:'Password dimenticata?',rkey:'Codice di reset',rgo:'Reimposta',rok:'Fatto. Scegli una nuova password (i dati sono intatti)',rexp:'Codice scaduto. Richiedine uno nuovo'});
+Object.assign(T.es,{forgot:'¿Olvidaste la contraseña?',rkey:'Código de restablecimiento',rgo:'Restablecer',rok:'Listo. Elige una nueva contraseña (tus datos están intactos)',rexp:'Código vencido. Solicita uno nuevo'});
 const CURS=['EGP','USD','EUR','SAR','AED'],SY={ar:{EGP:'ج.م',USD:'$',EUR:'€',SAR:'ر.س',AED:'د.إ'},en:{EGP:'EGP',USD:'$',EUR:'€',SAR:'SAR',AED:'AED'}};
 SY.it=SY.es=SY.en;const SV=['cut','beard','both','blow','facial','pkg','oth'];
 const CATS=['elec','water','gas','maint','rent','sal','sup','oth'];
@@ -379,9 +403,39 @@ $('#fi').onchange=e=>{
  r.readAsText(f);e.target.value='';
 };
 
+/* license */
+const PUB={kty:'EC',crv:'P-256',x:'jRbnvvObt3gyf6WPmPUbmT2EgZbBfSCaXVO3kbSIWx0',y:'IvBn-_v6ui3CAT-Fcdsr8oCL2Nev6egO1lAnMJz8n5E',ext:true};
+const b64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));
+const devId=(()=>{let d=localStorage.zius_dev;if(!d){d=[...crypto.getRandomValues(new Uint8Array(6))].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase().replace(/(.{4})(?=.)/g,'$1-');localStorage.zius_dev=d}return d})();
+async function chk(code,ty='l'){
+ try{
+  const [p,s]=code.trim().split('.');
+  const k=await crypto.subtle.importKey('jwk',PUB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+  if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,b64u(s),new TextEncoder().encode(p)))return 'bad';
+  const o=JSON.parse(new TextDecoder().decode(b64u(p))),now=Date.now(),last=+localStorage.zius_seen||0;
+  if((o.t||'l')!==ty||(o.d!==devId&&!(o.d==='*'&&ty=='l'&&o.e<=new Date(now+7*864e5).toISOString().slice(0,10))))return 'bad';
+  if(today()>o.e||(ty=='l'&&now<last-1.5*864e5))return 'exp';
+  if(ty=='l')localStorage.zius_seen=Math.max(now,last);return o;
+ }catch(e){return 'bad'}
+}
+async function gate(){
+ const o=crypto.subtle?await chk(localStorage.zius_lic||''):'bad';
+ if(o&&o.d){$('#ac').hidden=true;$('#lg').hidden=false;if(sessionStorage.ok&&D.set.pw)unlock();return}
+ $('#lg').hidden=true;$('#ap').hidden=true;$('#ac').hidden=false;$('#di').textContent=devId;
+ $('#am').textContent=localStorage.zius_lic?t(o=='exp'?'actexp':'actbad'):'';
+}
+$('#af').onsubmit=async e=>{e.preventDefault();const c=$('#ak').value.trim(),o=crypto.subtle?await chk(c):'bad';
+ if(o&&o.d){localStorage.zius_lic=c;$('#ak').value='';gate()}else $('#am').textContent=t(o=='exp'?'actexp':'actbad')};
+$('#fp').hidden=!D.set.pw;
+$('#fp').onclick=()=>{$('#rs').hidden=!$('#rs').hidden;$('#rd').textContent=devId};
+$('#rg').onclick=async()=>{const o=crypto.subtle?await chk($('#rk').value.trim(),'r'):'bad';
+ if(o&&o.d){D.set.pw='';save();$('#rk').value='';$('#rs').hidden=true;$('#fp').hidden=true;$('#lp2').hidden=false;$('#lt').textContent=t('setpw');$('#lm').textContent=t('rok')}
+ else $('#lm').textContent=t(o=='exp'?'rexp':'actbad')};
+$('#ad').onclick=()=>navigator.clipboard.writeText(devId).then(()=>toast(t('actcopied')));
+
 /* start */
 resetInv();$('#ed').value=$('#bd').value=today();applyLang();
-if(sessionStorage.ok&&D.set.pw)unlock();
+gate();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 </script>
 </body>
