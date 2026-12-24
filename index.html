@@ -61,7 +61,7 @@ header select{width:auto;background:#222;color:#fff;border-color:#444;padding:7p
 #md{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:9;padding:16px}
 .mb{background:#fff;border-radius:12px;padding:18px;width:min(340px,100%)}.mb p{margin:0 0 12px;font-weight:700}.mb input{margin-bottom:12px}.mb .btn{margin-inline-end:8px}
 @media(max-width:560px){.ln{grid-template-columns:2fr 1fr 1fr auto}}
-#xb{background:#fff;border:1px solid #ddd;border-radius:10px;padding:12px;margin-bottom:16px}#xb .row{margin:0}#xb .btn{width:100%}
+#xb{background:#fff;border:1px solid #ddd;border-radius:10px;padding:12px;margin-top:16px}.pl{display:flex;align-items:center;gap:10px;padding-top:12px}.pl img{width:48px;height:48px;border-radius:8px}.pl h2{margin:0;font-size:19px}#lg .rem{display:flex;gap:8px;justify-content:center;align-items:center;margin-bottom:10px}#lg .rem input{width:auto;margin:0}#xb .row{margin:0}#xb .btn{width:100%}
 </style>
 </head>
 <body>
@@ -72,6 +72,7 @@ header select{width:auto;background:#222;color:#fff;border-color:#444;padding:7p
 <p id="lt" style="font-weight:700;margin:0 0 12px"></p>
 <input id="lp" type="password" data-i="pw" autocomplete="current-password">
 <input id="lp2" type="password" data-i="pw2" autocomplete="new-password" hidden>
+<label class="rem"><input type="checkbox" id="rm" checked><span data-i="rem"></span></label>
 <div id="lm"></div>
 <button class="btn" style="width:100%" data-i="enter"></button>
 <button type="button" class="btn s" id="fp" style="margin-top:12px" data-i="forgot"></button>
@@ -110,15 +111,8 @@ header select{width:auto;background:#222;color:#fff;border-color:#444;padding:7p
 </nav>
 <main>
 
-<div id="xb"><div class="row">
-<div><label data-i="xwhat"></label><select id="xw"></select></div>
-<div><label data-i="xfrom"></label><input type="date" id="xf"></div>
-<div><label data-i="xto"></label><input type="date" id="xt"></div>
-<div><label data-i="br"></label><select id="xbr"></select></div>
-<div style="align-self:end"><button type="button" class="btn" id="xg" data-i="xgo"></button></div>
-</div></div>
-
 <section id="v-d">
+<div class="pl"><img src="zius-192.png" alt="Zius"><h2 data-i="d"></h2></div>
 <div class="row">
 <div><label data-i="month"></label><input type="month" id="mf"></div>
 <div style="align-self:end"><button class="btn s" id="ma" data-i="all"></button></div>
@@ -130,6 +124,7 @@ header select{width:auto;background:#222;color:#fff;border-color:#444;padding:7p
 </section>
 
 <section id="v-b">
+<div class="pl"><img src="zius-192.png" alt="Zius"><h2 data-i="bkt"></h2></div>
 <h3 data-i="newb"></h3>
 <form id="fb">
 <div class="row">
@@ -148,6 +143,7 @@ header select{width:auto;background:#222;color:#fff;border-color:#444;padding:7p
 </section>
 
 <section id="v-s">
+<div class="pl"><img src="zius-192.png" alt="Zius"><h2 data-i="s"></h2></div>
 <h3 data-i="newinv"></h3>
 <form id="fs">
 <div class="row">
@@ -166,6 +162,7 @@ header select{width:auto;background:#222;color:#fff;border-color:#444;padding:7p
 </section>
 
 <section id="v-e">
+<div class="pl"><img src="zius-192.png" alt="Zius"><h2 data-i="e"></h2></div>
 <h3 data-i="newexp"></h3>
 <form id="fe">
 <div class="row">
@@ -181,6 +178,7 @@ header select{width:auto;background:#222;color:#fff;border-color:#444;padding:7p
 </section>
 
 <section id="v-st">
+<div class="pl"><img src="zius-192.png" alt="Zius"><h2 data-i="st"></h2></div>
 <h3 data-i="brs"></h3>
 <div class="w" id="brl"></div>
 <div class="row"><div><label data-i="newbr"></label><input id="nbn"></div></div>
@@ -200,6 +198,15 @@ header select{width:auto;background:#222;color:#fff;border-color:#444;padding:7p
 <button class="btn s" id="im" data-i="imb"></button>
 <input type="file" id="fi" accept=".json,application/json" hidden>
 </section>
+
+<div id="xb"><div class="row">
+<div><label data-i="xwhat"></label><select id="xw"></select></div>
+<div><label data-i="xfrom"></label><input type="date" id="xf"></div>
+<div><label data-i="xto"></label><input type="date" id="xt"></div>
+<div><label data-i="br"></label><select id="xbr"></select></div>
+<div><label data-i="xfmt"></label><select id="xm"><option value="xlsx">Excel</option><option value="pdf">PDF</option></select></div>
+<div style="align-self:end"><button type="button" class="btn" id="xg" data-i="xgo"></button></div>
+</div></div>
 
 </main>
 </div>
@@ -263,33 +270,89 @@ const fill=(s,ks)=>{const v=s.value;s.innerHTML=ks.map(k=>`<option value="${k}">
 
 /* excel export */
 const XT={ar:['بيانات التصدير','من تاريخ','إلى تاريخ','تصدير Excel','كله','كل المبيعات (الإيرادات)','المدفوع كاش','المدفوع بطاقة','المدفوع تحويل','الفرع الحالي','كل الفروع','لا توجد بيانات بهذا الاختيار','الملخص','تعذر تحميل أداة Excel. تأكد من الإنترنت وأعد فتح الصفحة'],
-en:['Data to export','From date','To date','Export to Excel','Everything','All sales (revenue)','Paid in cash','Paid by card','Paid by transfer','Current branch','All branches','No data for this selection','Summary','Excel tool did not load. Check your internet and reopen the page'],
+en:['Data to export','From date','To date','Export to Excel','Everything','All sales (revenue)','Paid in cash','Paid by card','Paid by transfer','Current branch','All branches','No data for this selection','Summary','Export tool did not load. Check your internet and reopen the page'],
 it:['Dati da esportare','Dal','Al','Esporta in Excel','Tutto','Tutte le vendite (ricavi)','Pagato in contanti','Pagato con carta','Pagato con bonifico','Filiale attuale','Tutte le filiali','Nessun dato per questa scelta','Riepilogo','Strumento Excel non caricato. Controlla internet e riapri la pagina'],
 es:['Datos a exportar','Desde','Hasta','Exportar a Excel','Todo','Todas las ventas (ingresos)','Pagado en efectivo','Pagado con tarjeta','Pagado por transferencia','Sucursal actual','Todas las sucursales','No hay datos para esta selección','Resumen','No se cargó la herramienta Excel. Revisa internet y vuelve a abrir la página']};
 for(const l in XT){const [xwhat,xfrom,xto,xgo,xall,xsales,xcash,xcard,xtr,xcur,xallb,xnone,xsum,xfail]=XT[l];Object.assign(T[l],{xwhat,xfrom,xto,xgo,xall,xsales,xcash,xcard,xtr,xcur,xallb,xnone,xsum,xfail})}
+const X2={ar:['صيغة الملف','تذكرني على هذا الجهاز','عدد العمليات','استخراج'],en:['File type','Remember me on this device','Number of records','Extract'],it:['Formato','Ricordami su questo dispositivo','Numero di operazioni','Estrai'],es:['Formato','Recordarme en este dispositivo','Número de operaciones','Extraer']};
+for(const l in X2){const [xfmt,rem,xn,xgo]=X2[l];Object.assign(T[l],{xfmt,rem,xn,xgo})}
 const XW=[['all','xall'],['sales','xsales'],['cash','xcash'],['card','xcard'],['tr','xtr'],['exp','e'],['book','bkt']];
 function fillX(){
  const w=$('#xw').value,b=$('#xbr').value;
  $('#xw').innerHTML=XW.map(([v,k])=>`<option value="${v}">${t(k)}</option>`).join('');if(w)$('#xw').value=w;
  $('#xbr').innerHTML=`<option value="cur">${t('xcur')}</option><option value="all">${t('xallb')}</option>`;if(b)$('#xbr').value=b;
 }
-$('#xg').onclick=()=>{
- if(!window.XLSX){toast(t('xfail'));return}
+$('#xg').onclick=async()=>{
+ const pdf=$('#xm').value=='pdf';
+ if(!pdf&&!window.XLSX){toast(t('xfail'));return}
  const w=$('#xw').value,f=$('#xf').value,to=$('#xt').value;
  const get=a=>a.filter(x=>($('#xbr').value=='all'||x.b==D.cb)&&(!f||x.date>=f)&&(!to||x.date<=to)).sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);
  const S=['cash','card','tr','sales','all'].includes(w)?get(D.sales).filter(x=>w=='all'||w=='sales'||x.pay==w):[];
  const E=w=='exp'||w=='all'?get(D.exp):[],B=w=='book'||w=='all'?get(D.book):[];
  if(!S.length&&!E.length&&!B.length){toast(t('xnone'));return}
- const wb=XLSX.utils.book_new();
- const add=(name,rows)=>{const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=rows[0].map((_,i)=>({wch:Math.min(40,Math.max(12,...rows.map(r=>String(r[i]??'').length+2)))}));XLSX.utils.book_append_sheet(wb,ws,name.replace(/[\\\/?*\[\]:]/g,' ').slice(0,31))};
  const money=k=>t(k)+' ('+D.set.cur+')',r2=n=>Math.round(n*100)/100,R=r2(sum(S,'total')),X=r2(sum(E,'amt'));
- if(w=='all')add(t('xsum'),[[t('xsum'),money('amt')],[t('rev'),R],[t('cash'),r2(sum(S.filter(x=>x.pay=='cash'),'total'))],[t('card'),r2(sum(S.filter(x=>x.pay=='card'),'total'))],[t('tr'),r2(sum(S.filter(x=>x.pay=='tr'),'total'))],[t('exps'),X],[t('net'),r2(R-X)]]);
- if(S.length)add(t(w=='cash'||w=='card'?w:'s'),[[t('no'),t('date'),t('cust'),t('pay'),t('item'),money('total'),t('br')],...S.map(x=>[x.no,x.date,x.cust||'-',t(x.pay),x.lines.map(l=>l.n+' × '+l.q).join(', '),r2(x.total),brName(x.b)]),['','','','',t('total'),R,'']]);
- if(E.length)add(t('e'),[[t('date'),t('cat'),t('desc'),money('amt'),t('br')],...E.map(x=>[x.date,t(x.cat),x.desc||'-',x.amt,brName(x.b)]),['','',t('total'),X,'']]);
- if(B.length)add(t('bkt'),[[t('date'),t('time'),t('cust'),t('phone'),t('svc'),money('price'),t('status'),t('note'),t('br')],...B.map(x=>[x.date,x.time,x.cust,x.ph||'',t(x.sv),x.p||0,t({bk:'booked',dn:'done',cx:'canc'}[x.st]),x.note||'',brName(x.b)])]);
- wb.Workbook={Views:[{RTL:L()=='ar'}]};
- XLSX.writeFile(wb,'zius-'+w+'-'+today()+'.xlsx');
+ const by=p=>r2(sum(S.filter(x=>x.pay==p),'total')),sheets=[];
+ const add=(name,head,body,foot)=>sheets.push({name,head,body,foot});
+ if(S.length)add(t(w=='cash'||w=='card'?w:'s'),[t('no'),t('date'),t('cust'),t('pay'),t('item'),money('total'),t('br')],
+  S.map(x=>[x.no,x.date,x.cust||'-',t(x.pay),x.lines.map(l=>l.n+' × '+l.q).join(', '),r2(x.total),brName(x.b)]),
+  [[t('xn'),S.length],...['cash','card','tr'].filter(p=>by(p)).map(p=>[t(p),by(p)]),[money('total'),R]]);
+ if(E.length)add(t('e'),[t('date'),t('cat'),t('desc'),money('amt'),t('br')],
+  E.map(x=>[x.date,t(x.cat),x.desc||'-',x.amt,brName(x.b)]),
+  [[t('xn'),E.length],...CATS.map(c=>[t(c),r2(sum(E.filter(x=>x.cat==c),'amt'))]).filter(r=>r[1]),[money('total'),X]]);
+ if(B.length)add(t('bkt'),[t('date'),t('time'),t('cust'),t('phone'),t('svc'),money('price'),t('status'),t('note'),t('br')],
+  B.map(x=>[x.date,x.time,x.cust,x.ph||'',t(x.sv),x.p||0,t({bk:'booked',dn:'done',cx:'canc'}[x.st]),x.note||'',brName(x.b)]),
+  [[t('xn'),B.length],...['bk','dn','cx'].map(k=>[t({bk:'booked',dn:'done',cx:'canc'}[k]),B.filter(x=>x.st==k).length]),[money('total'),r2(sum(B.filter(x=>x.st!='cx'),'p'))]]);
+ if(w=='all')add(t('xsum'),[t('xsum'),money('amt')],[[t('rev'),R],[t('cash'),by('cash')],[t('card'),by('card')],[t('tr'),by('tr')],[t('exps'),X],[t('net'),r2(R-X)]],[]);
+ const file='zius-'+w+'-'+today();
+ if(!pdf){
+  const wb=XLSX.utils.book_new();
+  for(const h of sheets){
+   const rows=[h.head,...h.body,...(h.foot.length?[[],[t('xsum')],...h.foot]:[])];
+   const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=h.head.map((_,i)=>({wch:Math.min(40,Math.max(12,...rows.map(r=>String(r[i]??'').length+2)))}));
+   XLSX.utils.book_append_sheet(wb,ws,h.name.replace(/[\\\/?*\[\]:]/g,' ').slice(0,31));
+  }
+  wb.Workbook={Views:[{RTL:L()=='ar'}]};
+  XLSX.writeFile(wb,file+'.xlsx');return;
+ }
+ $('#xg').disabled=true;
+ try{
+  if(!window.jspdf)await new Promise((ok,no)=>{const c=document.createElement('script');c.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';c.onload=ok;c.onerror=()=>{c.remove();no()};document.head.append(c)});
+  const logo=new Image();logo.src='zius-192.png';await logo.decode().catch(()=>{});
+  const period=f||to?' ('+(f||'…')+' / '+(to||'…')+')':'';
+  await drawPDF(sheets,logo,D.set.shop,today()+period,file+'.pdf');
+ }catch(e){console.error(e);toast(t('xfail'))}
+ $('#xg').disabled=false;
 };
+/* PDF: each A4 page is drawn on a canvas, so Arabic is shaped by the browser */
+async function drawPDF(sheets,logo,shop,sub,file){
+ const W=1123,H=794,M=30,K=1.6,rtl=document.documentElement.dir=='rtl',TW=W-2*M;
+ const pdf=new jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+ const cv=document.createElement('canvas');cv.width=W*K;cv.height=H*K;const g=cv.getContext('2d');
+ let y,pages=0;
+ const X=(x,w=0)=>rtl?W-x-w:x;
+ const font=(n,b)=>g.font=(b?'bold ':'')+n+'px Tahoma,Arial,sans-serif';
+ const text=(v,x,yy)=>{g.fillStyle='#000';g.direction=rtl?'rtl':'ltr';g.textAlign='start';g.fillText(v,X(x),yy)};
+ const flush=()=>{if(pages++)pdf.addPage();pdf.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,297,210)};
+ const page=()=>{g.setTransform(K,0,0,K,0,0);g.fillStyle='#fff';g.fillRect(0,0,W,H);
+  if(logo.naturalWidth)g.drawImage(logo,X(M,56),M,56,56);
+  font(20,1);text(shop,M+70,M+24);font(13);text(sub,M+70,M+46);
+  g.fillStyle='#FFD900';g.fillRect(M,M+64,TW,4);y=M+84};
+ const wrap=(v,w)=>{const out=[];let l='';for(const word of String(v??'').split(' ')){const n=l?l+' '+word:word;if(l&&g.measureText(n).width>w){out.push(l);l=word}else l=n}out.push(l);return out};
+ const row=(cells,widths,head,bold,repeat)=>{font(12,head||bold);
+  const ls=cells.map((c,i)=>wrap(c,widths[i]-10)),h=Math.max(...ls.map(a=>a.length))*16+8;
+  if(y+h>H-M){flush();page();if(repeat)row(repeat,widths,true);font(12,head||bold)}
+  let x=M;cells.forEach((c,i)=>{const w=widths[i];if(head){g.fillStyle='#FFD900';g.fillRect(X(x,w),y,w,h)}
+   g.strokeStyle='#999';g.strokeRect(X(x,w),y,w,h);ls[i].forEach((l,n)=>{g.fillStyle='#000';g.direction=rtl?'rtl':'ltr';g.textAlign='start';g.fillText(l,X(x+5),y+16+n*16,w-10)});x+=w});y+=h};
+ const title=v=>{if(y+90>H-M){flush();page()}font(16,1);text(v,M,y+16);y+=28};
+ page();
+ for(const h of sheets){
+  const len=h.head.map((c,i)=>Math.min(30,Math.max(6,String(c).length,...h.body.map(r=>String(r[i]??'').length)))),sum_=len.reduce((a,b)=>a+b,0);
+  const widths=len.map(n=>TW*n/sum_);
+  title(h.name);row(h.head,widths,true);h.body.forEach(r=>row(r,widths,false,false,h.head));y+=14;
+  if(h.foot.length){title(t('xsum'));h.foot.forEach(r=>row(r,[220,160],false,true));y+=18}
+ }
+ flush();pdf.save(file);
+}
 
 function applyLang(){
  document.documentElement.lang=L();document.documentElement.dir=L()=='ar'?'rtl':'ltr';
@@ -314,10 +377,10 @@ $('#lf').onsubmit=async e=>{
   if(p.length<4||p!==$('#lp2').value){$('#lm').textContent=t('pwerr');return}
   D.set.pw=await h(p);save();
  }else if(await h(p)!==D.set.pw){$('#lm').textContent=t('bad');return}
- sessionStorage.ok=1;unlock();
+ sessionStorage.ok=1;if($('#rm').checked){localStorage.zius_keep=D.set.pw;navigator.storage?.persist?.()}else localStorage.removeItem('zius_keep');unlock();
 };
 function unlock(){$('#lg').hidden=true;$('#ap').hidden=false;$('#lp').value='';$('#lm').textContent='';show('d')}
-$('#ob').onclick=()=>{sessionStorage.removeItem('ok');$('#ap').hidden=true;$('#lg').hidden=false;$('#lp2').hidden=true;applyLang()};
+$('#ob').onclick=()=>{sessionStorage.removeItem('ok');localStorage.removeItem('zius_keep');$('#ap').hidden=true;$('#lg').hidden=false;$('#lp2').hidden=true;applyLang()};
 $('#lb').onchange=()=>{D.set.lang=$('#lb').value;save();applyLang()};
 $('#nv').onclick=e=>{if(e.target.dataset.v){show(e.target.dataset.v);render()}};
 
@@ -461,7 +524,7 @@ async function chk(code,ty='l'){
 }
 async function gate(){
  const o=crypto.subtle?await chk(localStorage.zius_lic||''):'bad';
- if(o&&o.d){$('#ac').hidden=true;$('#lg').hidden=false;if(sessionStorage.ok&&D.set.pw)unlock();return}
+ if(o&&o.d){$('#ac').hidden=true;$('#lg').hidden=false;if(D.set.pw&&(sessionStorage.ok||localStorage.zius_keep===D.set.pw))unlock();return}
  $('#lg').hidden=true;$('#ap').hidden=true;$('#ac').hidden=false;$('#di').textContent=devId;
  $('#am').textContent=localStorage.zius_lic?t(o=='exp'?'actexp':'actbad'):'';
 }
